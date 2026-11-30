@@ -38,6 +38,13 @@ jobs:
         shell: pwsh
         run: .\build.ps1 -Version "${{ steps.version.outputs.version }}"
 
+      - name: Checksum the installer
+        shell: pwsh
+        run: |
+          $setupExe = "dist\N1MM Mobile County Automation Setup ${{ steps.version.outputs.version }}.exe"
+          $hash = (Get-FileHash $setupExe -Algorithm SHA256).Hash
+          Set-Content -Path "$setupExe.sha256" -Value $hash -NoNewline -Encoding ascii
+
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,5 +52,6 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" `
             "dist\N1MM Mobile County Automation Setup ${{ steps.version.outputs.version }}.exe" `
+            "dist\N1MM Mobile County Automation Setup ${{ steps.version.outputs.version }}.exe.sha256" `
             --title "N1MM Mobile County Automation v${{ steps.version.outputs.version }}" `
             --notes "See the commit history for what changed in this release."

@@ -38,6 +38,7 @@ VersionInfoVersion={#MyAppVersion}
 DefaultDirName={autopf}\{#MyAppPublisher}\{#MyAppName}
 DefaultGroupName={#MyAppPublisher}\{#MyAppName}
 DisableProgramGroupPage=yes
+UsePreviousGroup=no
 DisableDirPage=no
 AllowNoIcons=yes
 LicenseFile=..\..\License.txt
