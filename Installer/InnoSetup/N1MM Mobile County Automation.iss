@@ -36,7 +36,7 @@ AppUpdatesURL={#MyAppURL}/releases
 VersionInfoVersion={#MyAppVersion}
 
 DefaultDirName={autopf}\{#MyAppPublisher}\{#MyAppName}
-DefaultGroupName={#MyAppName}
+DefaultGroupName={#MyAppPublisher}\{#MyAppName}
 DisableProgramGroupPage=yes
 DisableDirPage=no
 AllowNoIcons=yes
@@ -80,6 +80,10 @@ Source: "..\..\publish\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Start N1MM and County Automation.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "..\..\License.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+
+[InstallDelete]
+; Older versions put the Start menu items in a top-level folder; remove it so an upgrade leaves one.
+Type: filesandordirs; Name: "{autoprograms}\{#MyAppName}"
 
 [Icons]
 ; The desktop shortcut must come BEFORE the Start menu ones. When it was
