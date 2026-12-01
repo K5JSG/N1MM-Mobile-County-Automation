@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.17763.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
@@ -11,11 +11,13 @@
     <RootNamespace>N1MMMobileCounty.App</RootNamespace>
     <AssemblyName>N1MMMobileCountyAutomation</AssemblyName>
     <Product>N1MM Mobile County Automation</Product>
-    <Authors>K5JSG</Authors>
+    <Authors>Jeremy S. Gaynor</Authors>
+    <Company>K5JSG</Company>
+    <Copyright>Copyright © 2026 Jeremy S. Gaynor, K5JSG. All rights reserved.</Copyright>
     <Description>Reads a GPS, finds the county, and keeps N1MM Logger+ Rover QTH up to date for QSO parties.</Description>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.3</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -28,8 +30,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\N1MMMobileCounty.Core\N1MMMobileCounty.Core.csproj" />
-    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
-    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+    <PackageReference Include="System.Management" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

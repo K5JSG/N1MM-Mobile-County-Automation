@@ -3,7 +3,7 @@
 param([string]$Out = (Join-Path $PSScriptRoot '..\dist\N1MM W2R NYQP.ico'))
 
 Add-Type -AssemblyName System.Drawing
-# Windows PowerShell cannot load the net8 Core dll, so read the county boundary file directly
+# Windows PowerShell cannot load the net11 Core dll, so read the county boundary file directly
 # (format: see CountyLocator.ReadCounties).
 $br = New-Object System.IO.BinaryReader ([System.IO.File]::OpenRead((Resolve-Path (Join-Path $PSScriptRoot '..\src\N1MMMobileCounty.Core\Data\ny_counties.bin'))))
 [void]$br.ReadInt32()

@@ -24,6 +24,8 @@ Download the latest installer from the [Releases](../../releases) page and run i
 
 Running a newer installer upgrades the existing copy in place: Installed Apps keeps a single entry showing the new version, your shortcuts stay where they are, and any other installed copy of the app and any file an older version installed that the new one no longer ships is removed. Your settings and logs live in `%LocalAppData%\N1MM Mobile County Automation` and are never touched.
 
+The program is built on .NET 11 (bundled in the installer). .NET 11 officially supports Windows 11; Windows 10 22H2 is not on Microsoft's supported list for .NET 11, so use Windows 11 where you can.
+
 The installer is not code-signed, so Windows SmartScreen may warn on first run ("More info" > "Run anyway").
 
 ### First start
@@ -83,7 +85,7 @@ GUI tests that take focus or send keystrokes should not be run on a live operati
 | Path | What |
 |---|---|
 | `src/N1MMMobileCounty.Core` | NMEA parser, county locator (point-in-polygon), change debouncer, embedded per-party county data (`party_*.bin`, `parties.tsv`) |
-| `src/N1MMMobileCounty.App` | WinForms app (.NET 8, Windows 10+): strip, details window, GPS sources, N1MM+ sender |
+| `src/N1MMMobileCounty.App` | WinForms app (.NET 11): strip, details window, GPS sources, N1MM+ sender |
 | `tools/BuildPartyData` | Rebuilds the per-party county data (Census shapefile + N1MM+'s `QSOParty.sec` + the Canadian boundary sources) |
 | `tools/MakePracticeTrack` | Generates `practice/practice-drive.nmea` |
 | `tools/FakeN1mm` | Stand-in N1MM+ entry window with the Ctrl+H prompt, for testing the sender |
@@ -92,7 +94,7 @@ GUI tests that take focus or send keystrokes should not be run on a live operati
 
 ## Building from source
 
-Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download) (Windows) and, optionally, [Inno Setup](https://jrsoftware.org/isdl.php) to build the installer.
+Requirements: [.NET 11 SDK](https://dotnet.microsoft.com/download) (Windows) and, optionally, [Inno Setup](https://jrsoftware.org/isdl.php) to build the installer.
 
 ```powershell
 dotnet build N1MMMobileCountyAutomation.sln
@@ -130,3 +132,5 @@ Pushing a `V*.*.*` tag runs `.github\workflows\release.yml` on GitHub Actions, w
 ## License
 
 GNU General Public License v3.0 - see [License.txt](License.txt).
+
+Copyright © 2026 Jeremy S. Gaynor, K5JSG. All rights reserved.
